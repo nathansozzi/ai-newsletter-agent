@@ -262,72 +262,53 @@ The entire pipeline is fully automated using GCP's serverless tools, requiring z
 
 ### **Part 1: Local Setup & Manual Execution (For Training/Testing)**
 
-1.  **Clone the Repository:**git clone \[https://github.com/YOUR\_USERNAME/ai-newsletter-agent.git\](https://github.com/YOUR\_USERNAME/ai-newsletter-agent.git)cd ai-newsletter-agent
+1.  **Clone the Repository:**
+   `git clone \[https://github.com/YOUR\_USERNAME/ai-newsletter-agent.git\](https://github.com/YOUR\_USERNAME/ai-newsletter-agent.git)cd ai-newsletter-agent`
     
-2.  **Create Virtual Environment:**python3 -m venv venvsource venv/bin/activate
+2.  **Create Virtual Environment:
+   `python3 -m venv venvsource venv/bin/activate`
     
-3.  **Install Dependencies:**pip install -r requirements.txt
+4.  **Install Dependencies:**
+   `pip install -r requirements.txt`
     
-4.  **Set Up Credentials:**
-    
-
+5.  **Set Up Credentials:**
 *   **Google Cloud:** Download your Service Account JSON key file. Save it in the root of the project (e.g., service\_account.json). **Ensure this file is in your .gitignore!**
-    
-*   Set the environment variable:export GOOGLE\_APPLICATION\_CREDENTIALS="path/to/service\_account.json"
+*   Set the environment variable:
+  `export GOOGLE\_APPLICATION\_CREDENTIALS="path/to/service\_account.json"`
     
 *   **Gemini API:** Create a .env file in the project root. Add your key:GEMINI\_API\_KEY=AIzaSy...YOUR\_KEY...HERE
     
-
-1.  **Run Scripts Manually:**
-    
-
-*   python 02\_train\_model.py (To train and save article\_classifier.joblib)
-    
-*   python 03\_run\_inference.py (To test local inference)
-    
-*   python 04\_run\_newsletter.py (To test local summarization)
+6.  **Run Scripts Manually:**
+*   `python 02\_train\_model.py` (To train and save article\_classifier.joblib)
+*   `python 03\_run\_inference.py` (To test local inference)
+*   `python 04\_run\_newsletter.py` (To test local summarization)
     
 
 ### **Part 2: Deploying the Serverless Pipeline (GCP)**
 
 1.  **Deploy Functions:** For each function folder (cloud\_functions/01..., 03..., 04...):
-    
-
-*   cd cloud\_functions/XX\_FUNCTION\_NAME
-    
+*   `cd cloud\_functions/XX\_FUNCTION\_NAME`
 *   Edit the env\_vars.yaml file (especially adding your Gemini key to the 04\_... file).
-    
 *   **Add cloud\_functions/04\_run\_summarization/env\_vars.yaml to your .gitignore!**
-    
-*   Run the gcloud functions deploy ... command (specific commands for each function are documented in the project evolution, using --env-vars-file=env\_vars.yaml).
-    
-
-1.  **Schedule Jobs:**
+*   Run the `gcloud functions deploy ...` command (specific commands for each function are documented in the project evolution, using `--env-vars-file=env\_vars.yaml)`.
     
 
+2.  **Schedule Jobs:**
 *   Go to the Cloud Scheduler console.
-    
 *   Create three HTTP jobs, one for each of the deployed function URLs.
-    
 *   Set the frequency (e.g., 0 3 \* \* \* for 3:00 AM) and stagger them.
-    
+*       
 
 ### **Part 3: Deploying the Frontend (Firebase)**
 
 1.  **Initialize Firebase:**firebase init hosting
-    
-
-*   Select your amiable-nova-475921-t3 project.
-    
-*   Set the public directory to public.
-    
+*   Select your Google Cloud Project ID.
+*   Set the public directory to public
 *   Decline single-page app and GitHub Actions.
     
 
-1.  **Prepare Files:**
-    
-
+2.  **Prepare Files:**
 *   Copy your index.html (the Bootstrap 5 version with dynamic sample data) into the newly created public/ folder, replacing the default.
     
-
-1.  **Deploy:**firebase deploy --only hosting
+3.  **Deploy:**
+   `firebase deploy --only hosting`
