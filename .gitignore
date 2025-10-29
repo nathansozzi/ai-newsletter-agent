@@ -1,0 +1,15 @@
+# Virtual environment
+venv/
+
+# SECRETS
+.env
+*.json
+
+# Python cache
+__pycache__/
+
+# env_vars
+cloud_functions/04_run_summarization/env_vars.yaml
+
+# URL triggers
+cloud_functions/url_triggers.txt

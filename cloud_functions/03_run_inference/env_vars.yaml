@@ -1,0 +1,11 @@
+# Define environment variables for the run-inference-articles function
+
+# Google Cloud Project ID
+PROJECT_ID: amiable-nova-475921-t3
+
+# BigQuery Dataset ID
+DATASET_ID: newsletter_dataset
+
+# Optional: Although the model file is deployed locally,
+# the script reads this env var for the filename.
+MODEL_FILE_NAME: article_classifier.joblib

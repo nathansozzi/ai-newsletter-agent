@@ -1,0 +1,14 @@
+    # Define environment variables for the collect-load-rss-feed function
+    # These values will be passed using --flags-file in the gcloud deploy command
+    
+    # Target BigQuery table for raw articles
+    BQ_TABLE_ID: amiable-nova-475921-t3.newsletter_dataset.articles_raw
+    
+    # RSS feed sources as a JSON string
+    RSS_SOURCES_JSON: >-
+      {"google_ai": "https://ai.googleblog.com/atom.xml",
+       "openai": "https://openai.com/blog/rss.xml",
+       "mit_news_ai": "https://news.mit.edu/rss/topic/artificial-intelligence2",
+       "techcrunch_ai": "https://techcrunch.com/category/artificial-intelligence/feed/",
+       "wired_ai": "https://www.wired.com/feed/category/business/artificial-intelligence/rss"}
+    

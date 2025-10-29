@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>AI Strategic Insights</title>
+        <!-- Load Bootstrap 5 CSS via CDN -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" xintegrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+        <!-- Load Bootstrap Icons -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+        <!-- Google Fonts (Inter) -->
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        <style>
+            /* Define a modern DARK color palette */
+            :root {
+                --bs-primary-rgb: 129, 140, 248; /* Indigo-400 (Lighter for dark theme) */
+                --bs-secondary-rgb: 156, 163, 175; /* Gray-400 */
+                --bs-light-rgb: 55, 65, 81;      /* Gray-700 */
+                --bs-dark-rgb: 243, 244, 246;     /* Gray-100 */
+                --bs-body-color-rgb: 209, 213, 219; /* Gray-300 (Default text) */
+                --bs-body-bg-rgb: 17, 24, 39;       /* Gray-900 (Dark background) */
+                --bs-link-color-rgb: var(--bs-primary-rgb);
+                --bs-link-hover-color-rgb: 165, 180, 252; /* Indigo-300 */
+                --bs-border-color-rgb: 75, 85, 99;   /* Gray-600 */
+                --card-bg-rgb: 31, 41, 55;        /* Gray-800 */
+                 --bs-card-border-color-rgb: var(--bs-border-color-rgb); /* Ensure card border uses our theme */
+            }
+
+            html, body {
+                 height: 100%;
+            }
+
+            body {
+                font-family: 'Inter', sans-serif;
+                background-color: rgb(var(--bs-body-bg-rgb));
+                color: rgb(var(--bs-body-color-rgb));
+                display: flex;
+                flex-direction: column;
+            }
+
+            /* Override link styles for dark theme */
+            a {
+                color: rgb(var(--bs-link-color-rgb));
+                text-decoration: none;
+            }
+            a:hover {
+                color: rgb(var(--bs-link-hover-color-rgb));
+                text-decoration: underline;
+            }
+
+            /* --- Header/Navbar Styling (Simplified from Pricing Template) --- */
+            .app-navbar {
+                 background-color: rgb(var(--card-bg-rgb)); /* Slightly lighter than body */
+                 border-bottom: 1px solid rgb(var(--bs-border-color-rgb));
+                 box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, .05); /* Subtle shadow from template */
+            }
+             .app-navbar .navbar-brand {
+                 color: rgb(var(--bs-dark-rgb)); /* Light brand text */
+                 font-weight: 600;
+             }
+             .nav-link {
+                 color: rgb(var(--bs-secondary-rgb));
+             }
+             .nav-link:hover {
+                 color: rgb(var(--bs-dark-rgb));
+             }
+
+            /* --- Lead/Intro Section Styling --- */
+            .intro-header {
+                max-width: 700px; /* From pricing template */
+                color: rgb(var(--bs-dark-rgb));
+            }
+            .intro-header .lead {
+                 color: rgb(var(--bs-secondary-rgb));
+            }
+
+            /* --- Email Capture Section Styling --- */
+             .subscribe-section {
+                 background-color: rgba(var(--card-bg-rgb), 0.5); /* Slightly transparent card bg */
+                 border: 1px solid rgb(var(--bs-border-color-rgb));
+                 max-width: 700px; /* Match intro header width */
+             }
+             .subscribe-section h2 {
+                 color: rgb(var(--bs-dark-rgb));
+                 font-weight: 500;
+             }
+             .subscribe-section p {
+                 color: rgb(var(--bs-secondary-rgb));
+             }
+             .subscribe-section .form-control {
+                 background-color: rgb(var(--bs-body-bg-rgb)); /* Match body bg */
+                 color: rgb(var(--bs-dark-rgb));
+                 border-color: rgb(var(--bs-border-color-rgb));
+             }
+             .subscribe-section .form-control::placeholder {
+                 color: rgb(var(--bs-secondary-rgb));
+                 opacity: 0.7;
+             }
+             .subscribe-section .form-control:focus {
+                 background-color: rgb(var(--bs-body-bg-rgb));
+                 color: rgb(var(--bs-dark-rgb));
+                 border-color: rgb(var(--bs-primary-rgb));
+                 box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25);
+             }
+             .subscribe-section .btn-primary {
+                 background-color: rgb(var(--bs-primary-rgb));
+                 border-color: rgb(var(--bs-primary-rgb));
+                 transition: background-color 0.2s ease;
+                 font-weight: 500;
+                 color: #fff;
+             }
+              .subscribe-section .btn-primary:hover {
+                 background-color: rgb(var(--bs-link-hover-color-rgb));
+                 border-color: rgb(var(--bs-link-hover-color-rgb));
+              }
+             .alert { font-size: 0.9rem; }
+             .alert-info { background-color: rgba(var(--bs-primary-rgb), 0.15); color: rgb(var(--bs-primary-rgb)); border-color: rgba(var(--bs-primary-rgb), 0.3); }
+             .alert-danger { background-color: rgba(220, 53, 69, 0.15); color: #dc3545; border-color: rgba(220, 53, 69, 0.3); }
+
+            /* --- Article Card Styling (Adapting Pricing Card Style) --- */
+            /* Using Bootstrap's card component */
+            .card {
+                 background-color: rgb(var(--card-bg-rgb));
+                 border-color: rgb(var(--bs-card-border-color-rgb));
+                 height: 100%; /* Make cards in a row equal height */
+                 transition: border-color 0.2s ease-in-out, transform 0.2s ease-in-out;
+                 box-shadow: 0 .125rem .25rem rgba(0,0,0,.075); /* Subtle shadow from template */
+            }
+             .card:hover {
+                 border-color: rgba(var(--bs-primary-rgb), 0.7);
+                 transform: translateY(-3px);
+                 box-shadow: 0 .5rem 1rem rgba(0,0,0,.15);
+             }
+            .card-header {
+                background-color: rgba(var(--bs-light-rgb), 0.1); /* Slightly lighter dark shade */
+                border-bottom-color: rgb(var(--bs-border-color-rgb));
+                color: rgb(var(--bs-dark-rgb)); /* Light header text */
+                font-weight: 500;
+            }
+            .card-body {
+                 color: rgb(var(--bs-body-color-rgb));
+                 display: flex;
+                 flex-direction: column; /* Ensure body content stacks vertically */
+            }
+            .card-title { /* For the article title inside card-body */
+                color: rgb(var(--bs-primary-rgb));
+                font-weight: 600;
+                margin-bottom: 0.5rem; /* Add some space below title */
+            }
+            .card-subtitle { /* For the source */
+                 font-size: 0.8rem;
+                 color: rgb(var(--bs-secondary-rgb));
+                 margin-bottom: 1rem;
+            }
+            .card-body ul {
+                 list-style: none; /* Remove default bullets */
+                 padding-left: 0;
+                 font-size: 0.9rem;
+                 font-weight: 300;
+                 margin-top: 0.5rem;
+                 margin-bottom: 1rem;
+                 flex-grow: 1; /* Allow list to take up space */
+            }
+            .card-body ul li {
+                margin-bottom: 0.5rem;
+                padding-left: 1.2em; /* Indent text */
+                position: relative;
+            }
+             .card-body ul li::before {
+                 content: "✧"; /* Use a star or other icon */
+                 position: absolute;
+                 left: 0;
+                 color: rgb(var(--bs-primary-rgb)); /* Indigo icon */
+                 font-weight: bold;
+             }
+             .article-hook {
+                 font-weight: 500;
+                 color: rgb(var(--bs-dark-rgb));
+                 margin-bottom: 0.75rem;
+                 font-size: 0.95rem;
+                 display: block; /* Ensure it's on its own line */
+             }
+             .analyst-take {
+                 font-size: 0.85rem;
+                 color: rgb(var(--bs-secondary-rgb));
+                 font-style: italic;
+                 margin-top: auto; /* Push take to bottom if card body flexes */
+                 padding-top: 0.5rem; /* Space above take */
+                 border-top: 1px dashed rgba(var(--bs-border-color-rgb), 0.5); /* Subtle separator */
+             }
+
+
+            /* --- Footer Styling --- */
+            .app-footer {
+                border-top: 1px solid rgb(var(--bs-border-color-rgb));
+                color: rgb(var(--bs-secondary-rgb));
+                flex-shrink: 0; /* Prevent footer from shrinking */
+            }
+            .app-footer h5 {
+                color: rgb(var(--bs-dark-rgb));
+                font-weight: 500;
+            }
+             .app-footer a {
+                 color: rgb(var(--bs-secondary-rgb));
+             }
+             .app-footer a:hover {
+                 color: rgb(var(--bs-link-hover-color-rgb));
+                 text-decoration: none;
+             }
+             /* Style for loading state */
+            #articles-loading {
+                color: rgb(var(--bs-secondary-rgb));
+            }
+
+        </style>
+    </head>
+
+    <body class="d-flex flex-column">
+
+        <!-- Simplified Header/Navbar -->
+        <header class="app-navbar p-3 px-md-4 mb-4">
+             <div class="container d-flex flex-column flex-md-row align-items-center">
+                 <a href="/" class="navbar-brand d-flex align-items-center mb-2 mb-md-0 me-md-auto">
+                     <i class="bi bi-stars me-2 text-warning fs-4"></i>
+                     <span class="fs-4">AI Strategic Insights</span>
+                 </a>
+                 <nav class="d-inline-flex mt-2 mt-md-0 ms-md-auto">
+                    <!-- Simple Nav Links (Optional) -->
+                     <a class="me-3 py-2 nav-link" href="https://www.linkedin.com/in/nathansozzi/">About</a>
+                     <a class="py-2 nav-link" href="https://www.linkedin.com/in/nathansozzi/">Contact</a>
+                 </nav>
+             </div>
+         </header>
+
+        <main class="container flex-grow-1">
+            <!-- Intro Header Section -->
+            <div class="intro-header px-3 py-3 pt-md-4 pb-md-4 mx-auto text-center">
+                <h1 class="display-4">AI News, Distilled</h1>
+                <p class="lead">Stay ahead with AI-curated summaries of the most strategic developments in Artificial Intelligence. Filtered for relevance, summarized for impact.</p>
+            </div>
+
+            <!-- Email Capture Section (Moved near top) -->
+            <section class="p-4 rounded border subscribe-section mb-5 mx-auto">
+                <h2 class="h4 text-center mb-3"><i class="bi bi-envelope-at me-1"></i> Get Updates</h2>
+                <p class="text-center mb-4 small">Sign up for future insights. (Demo only)</p>
+                <form id="subscribe-form" action="#" method="POST">
+                    <div class="input-group mb-3">
+                        <label for="email" class="visually-hidden">Email address</label>
+                        <input type="email" id="email" name="email" required placeholder="Enter your email" class="form-control">
+                        <button type="submit" class="btn btn-primary">
+                            Subscribe
+                        </button>
+                    </div>
+                </form>
+                <div id="feedback-area" class="mt-3">
+                    <!-- Messages will be injected here by JS -->
+                </div>
+            </section>
+
+             <!-- Article Section Header -->
+             <div class="text-center mb-4">
+                 <h2 class="h3"><i class="bi bi-newspaper me-1"></i> Latest Summaries</h2>
+                 <p class="text-white-50 small fst-italic">
+                      Displaying 3 random samples. Refresh for new selection.
+                 </p>
+             </div>
+
+            <!-- Article Cards Section (Using card-deck structure - adapted for Bootstrap 5 rows/cols) -->
+            <!-- Row where dynamic cards will be inserted -->
+            <div id="articles-row" class="row row-cols-1 row-cols-md-3 g-4 mb-5">
+                <!-- Loading placeholder -->
+                <div id="articles-loading" class="col-12 text-center py-5">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-2">Loading summaries...</p>
+                </div>
+                <!-- Dynamic cards will replace this -->
+            </div>
+
+
+        </main>
+
+        <!-- Footer -->
+         <footer class="app-footer pt-4 my-md-5 pt-md-5">
+             <div class="container">
+                <div class="row">
+                    <div class="col-12 col-md-3 mb-3">
+                         <i class="bi bi-robot fs-2 mb-2" style="color: rgb(var(--bs-primary-rgb));"></i>
+                         <small class="d-block mb-3 text-muted">© <span id="current-year"></span> AI Agent</small>
+                    </div>
+                    <div class="col-6 col-md-3">
+                         <h5>Features</h5>
+                         <ul class="list-unstyled text-small">
+                             <li><a href="https://towardsdatascience.com/step-by-step-basics-text-classifier-e666c6bac52b/">AI Classification</a></li>
+                             <li><a href="https://ai.google.dev/gemini-api/docs/text-generation">Automated Summaries</a></li>
+                             <li><a href="https://cloud.google.com/bigquery/docs/introduction">Cloud Integration</a></li>
+                         </ul>
+                    </div>
+                    <div class="col-6 col-md-3">
+                         <h5>Resources</h5>
+                         <ul class="list-unstyled text-small">
+                             <li><a href="https://github.com/nathansozzi">GitHub Repo</a></li>
+                             <li><a href="https://github.com/nathansozzi">Portfolio</a></li>
+                             <li><a href="https://linkedin.com/in/nathansozzi">Contact</a></li>
+                         </ul>
+                    </div>
+                    <div class="col-6 col-md-3">
+                         <h5>About</h5>
+                         <ul class="list-unstyled text-small">
+                             <li><a href="#">The Project</a></li>
+                             <li><a href="#">Privacy (Demo)</a></li>
+                             <li><a href="#">Terms (Demo)</a></li>
+                         </ul>
+                    </div>
+                </div>
+             </div>
+         </footer>
+
+
+        <!-- Load Bootstrap 5 JS Bundle (includes Popper) -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" xintegrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+        <script>
+            // --- EMBEDDED SAMPLE DATA ---
+             const sampleArticles = [
+                {
+                    title: "Introducing GPT-4o and more tools to ChatGPT free users",
+                    source: "openai",
+                    hook: "OpenAI is democratizing access to its most advanced AI capabilities by rolling out GPT-4o and enhanced features to free ChatGPT users...",
+                    takeaways: [
+                        "Broadened Access to State-of-the-Art AI: The unrestricted availability of GPT-4o (...) potentially accelerating adoption...",
+                        "Competitive Pressure and Market Disruption: This move directly challenges competitors reliant on premium tiers (...).",
+                        "Enhanced User Experience & Engagement: The integration of more sophisticated multimodal capabilities will likely drive higher user engagement (...)."
+                    ],
+                    take: "This strategic decision by OpenAI (...) will redefine market expectations for AI accessibility (...)."
+                },
+                {
+                    title: "OpenAI partners with Scale to provide support for enterprises fine-tuning models",
+                    source: "openai",
+                    hook: "OpenAI is partnering with Scale AI to offer enterprise-level fine-tuning support for their advanced models.",
+                    takeaways: [
+                        "Enhanced Enterprise Adoption: This collaboration directly addresses a key barrier (...) potentially accelerating widespread integration.",
+                        "Competitive Differentiation: OpenAI positions itself to capture a larger share of the enterprise market (...).",
+                        "Data Labeling & Annotation Strategy: The partnership implicitly highlights the ongoing strategic importance of high-quality data (...)."
+                    ],
+                    take: "This move signals a deliberate strategy by OpenAI to deepen its enterprise engagement (...)."
+                },
+                {
+                    title: "Introducing Stargate UAE",
+                    source: "openai",
+                    hook: "OpenAI has launched its Stargate AI infrastructure platform internationally, beginning with Stargate UAE.",
+                    takeaways: [
+                        "Global AI Infrastructure Expansion: This marks OpenAI's significant move to offer its advanced AI infrastructure beyond the US (...).",
+                        "Strategic Partnership & Market Access: The UAE deployment signifies a key strategic partnership (...).",
+                        "Scalability & Performance Advantage: Stargate's architecture is designed for unprecedented scale and performance (...)."
+                    ],
+                    take: "This expansion signifies OpenAI's ambition to dominate global AI infrastructure (...)."
+                },
+                {
+                    title: "OpenAI and the CSU system bring AI to 500,000 students & faculty",
+                    source: "openai",
+                    hook: "OpenAI's partnership with the CSU system represents the largest-ever ChatGPT deployment, significantly expanding AI's role in education.",
+                    takeaways: [
+                        "Workforce Development: This initiative is a critical step in building an AI-ready workforce (...).",
+                        "Scalable AI Integration: The sheer scale of this deployment offers valuable insights (...).",
+                        "Educational AI Benchmark: This sets a precedent for AI adoption within higher education (...)."
+                    ],
+                    take: "This strategic deployment signals a significant shift in how AI will be integrated into foundational education (...)."
+                },
+                 {
+                    title: "AI safety via debate",
+                    source: "openai",
+                    hook: "OpenAI is exploring AI safety through structured debate mechanisms.",
+                    takeaways: [
+                        "Novel Safety Research: Investigating debate as a method aims to improve AI alignment and mitigate risks in complex scenarios.",
+                        "Scalability Challenge: Training AI systems to engage in productive debate presents significant technical hurdles.",
+                        "Transparency & Interpretability: This approach could potentially make AI reasoning processes more understandable."
+                    ],
+                    take: "Exploring diverse safety paradigms like debate is crucial for developing robust and trustworthy AI."
+                },
+                {
+                     title: "Introducing 4o Image Generation",
+                     source: "openai",
+                     hook: "OpenAI has integrated its most advanced image generation model directly into GPT-4o, marking a significant step towards multimodal AI.",
+                     takeaways: [
+                         "Unified Multimodal Capability: This integration signifies a strategic shift towards seamless, native multimodal AI...",
+                         "Competitive Advantage in Conversational AI: By embedding image generation, GPT-4o gains a distinct advantage...",
+                         "Accelerated Creative and Design Workflows: The ability for AI to generate relevant images directly from conversational prompts..."
+                     ],
+                     take: "This advancement directly challenges the market by demonstrating a more integrated and capable multimodal AI..."
+                 },
+                 {
+                     title: "Three lessons for creating a sustainable AI advantage",
+                     source: "openai",
+                     hook: "Intercom shares three critical lessons for building a sustainable AI advantage...",
+                     takeaways: [
+                         "Strategic Evaluation is Paramount: A rigorous, data-driven approach to evaluating AI models...",
+                         "Scalable Architecture is Non-Negotiable: Designing an AI platform with scalability in mind...",
+                         "Continuous Iteration Drives Advantage: Building a sustainable AI advantage requires a commitment to ongoing testing..."
+                     ],
+                     take: "This highlights that true AI leadership is less about initial deployment and more about building a resilient, adaptable foundation..."
+                 },
+                 {
+                    title: "OpenAI and Hearst Content Partnership",
+                    source: "openai",
+                    hook: "OpenAI has partnered with Hearst to integrate its extensive content library into OpenAI's products.",
+                    takeaways: [
+                        "This strategic move grants OpenAI access to premium, high-quality journalistic content...",
+                        "The partnership positions OpenAI to offer more sophisticated and trustworthy information services...",
+                        "By leveraging Hearst's established brands, OpenAI signals a commitment to credible information..."
+                    ],
+                    take: "This partnership is a critical step for OpenAI to bridge the gap between raw AI capabilities and authoritative, real-world information..."
+                 },
+                 {
+                    title: "OpenAI appoints Retired U.S. Army General Paul M. Nakasone to Board of Directors",
+                    source: "openai",
+                    hook: "OpenAI has appointed retired U.S. Army General Paul M. Nakasone to its Board of Directors, enhancing its cybersecurity expertise.",
+                    takeaways: [
+                        "Elevated National Security & Cybersecurity Focus: Nakasone's extensive military and cybersecurity background signals OpenAI's increasing commitment...",
+                        "Enhanced Risk Management & Governance: His inclusion, particularly on the Safety and Security Committee, suggests a proactive approach...",
+                        "Credibility & Stakeholder Assurance: This appointment lends significant credibility to OpenAI's safety efforts..."
+                    ],
+                    take: "This move strategically positions OpenAI to navigate increasing regulatory scrutiny and build trust..."
+                 },
+                  {
+                    title: "Introducing ChatGPT Enterprise",
+                    source: "openai",
+                    hook: "OpenAI has launched ChatGPT Enterprise, a version tailored for businesses with enhanced security and privacy features.",
+                    takeaways: [
+                        "This offering directly addresses enterprise concerns around data confidentiality...",
+                        "The 'most powerful version of ChatGPT yet' suggests significant improvements in performance...",
+                        "The enterprise focus signals a strategic shift by OpenAI to capture a substantial market segment..."
+                    ],
+                    take: "This move solidifies OpenAI's position in the enterprise AI market..."
+                 }
+                // Add more sample articles here if desired
+            ];
+
+            // --- DYNAMIC ARTICLE LOADING FUNCTIONS ---
+
+            function getRandomArticles(articles, count) {
+                const shuffled = [...articles].sort(() => 0.5 - Math.random());
+                return shuffled.slice(0, count);
+            }
+
+            /**
+             * Creates the HTML string for a single Bootstrap article card (Pricing Style).
+             * @param {object} article - An article object from the sample data.
+             * @returns {string} The HTML string for the article card column.
+             */
+            function createArticleCardHTML(article) {
+                const takeawaysHTML = article.takeaways.map(item => `<li>${item}</li>`).join('');
+
+                // Using structure similar to the pricing card template
+                return `
+                    <div class="col">
+                        <div class="card mb-4 rounded-3 shadow-sm">
+                          <div class="card-header py-3">
+                             <h4 class="my-0 fw-normal fs-6 text-white-50"><i class="bi bi-building me-1"></i> ${article.source || 'Unknown Source'}</h4>
+                          </div>
+                          <div class="card-body">
+                             <h5 class="card-title mb-3">${article.title || 'Untitled Article'}</h5>
+                             <p class="article-hook">${article.hook || ''}</p>
+                             <ul class="list-unstyled mt-3 mb-4">
+                               ${takeawaysHTML}
+                             </ul>
+                             <p class="analyst-take mt-auto"><em>My take:</em> ${article.take || ''}</p>
+                          </div>
+                        </div>
+                     </div>`;
+            }
+
+            function displayArticles() {
+                const articlesContainer = document.getElementById('articles-row');
+                articlesContainer.innerHTML = ''; // Clear loading/previous content
+                const selectedArticles = getRandomArticles(sampleArticles, 3);
+                selectedArticles.forEach(article => {
+                    articlesContainer.innerHTML += createArticleCardHTML(article);
+                });
+            }
+
+            // --- INITIALIZATION ---
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            const form = document.getElementById('subscribe-form');
+            const feedbackArea = document.getElementById('feedback-area');
+
+            form.addEventListener('submit', function(event) {
+                event.preventDefault();
+                feedbackArea.innerHTML = '';
+                const emailInput = document.getElementById('email');
+                const email = emailInput.value;
+
+                if (email && email.includes('@') && email.includes('.')) {
+                    const successMsg = document.createElement('div');
+                    successMsg.className = 'alert alert-info feedback-message';
+                    successMsg.setAttribute('role', 'alert');
+                    successMsg.innerHTML = '<i class="bi bi-check-circle-fill me-2"></i>Thank you for subscribing! (Demo)';
+                    successMsg.style.display = 'block';
+                    feedbackArea.appendChild(successMsg);
+                    emailInput.value = '';
+                } else {
+                    const errorMsg = document.createElement('div');
+                    errorMsg.className = 'alert alert-danger feedback-message';
+                    errorMsg.setAttribute('role', 'alert');
+                    errorMsg.innerHTML = '<i class="bi bi-exclamation-triangle-fill me-2"></i>Please enter a valid email address.';
+                    errorMsg.style.display = 'block';
+                    feedbackArea.appendChild(errorMsg);
+                }
+            });
+
+            document.addEventListener('DOMContentLoaded', displayArticles);
+        </script>
+
+    </body>
+    
+</html>
+
